@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game of Thrones</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="header-content">
+      <div class="sigil-left">⚔</div>
+      <div class="title-block">
+        <p class="subtitle-top">As Crônicas de</p>
+        <h1 class="main-title">GAME OF<br><span>THRONES</span></h1>
+        <p class="subtitle-bottom">Quando você joga o jogo dos tronos, você vence ou morre.</p>
+      </div>
+      <div class="sigil-right">⚔</div>
+    </div>
+
+    <!-- Data e hora exibidas aqui - preenchidas pelo JS via Date() -->
+    <div class="datetime-bar" id="datetime-bar">
+      <span id="date-display"></span>
+      <span class="separator">|</span>
+      <span id="time-display"></span>
+    </div>
+  </header>
+
+  <!--CONTEÚDO PRINCIPAL-->
+  <main>
+    <section class="characters-section">
+      <h2 class="section-title">Os Personagens</h2>
+
+      <!-- Barra de busca — usada para os eventos de focus e blur -->
+      <div class="busca-wrap">
+        <input
+          type="text"
+          id="busca"
+          placeholder="🔍  Buscar personagem..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!--cards dos personagens -->
+      <div class="cards-grid" id="cards-grid">
+
+        <div class="card" data-name="Daenerys Targaryen" data-house="Casa Targaryen" data-title="Mãe dos Dragões" data-quote="Eu não sou uma filha. Sou a tempestade." data-img="img/daenerys targaryen.png">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/daenerys targaryen.png" alt="Daenerys Targaryen" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Daenerys Targaryen</h3>
+                <p class="house">Casa Targaryen</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Daenerys Targaryen</h3>
+              <p class="back-title">Mãe dos Dragões</p>
+              <p class="back-quote">"Eu não sou uma filha. Sou a tempestade."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Jon Snow" data-house="Casa Stark" data-title="Sabe nada" data-quote="O inverno está chegando." data-img="img/jon snow.webp">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/jon snow.webp" alt="Jon Snow" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Jon Snow</h3>
+                <p class="house">Casa Stark</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Jon Snow</h3>
+              <p class="back-title">O Bastardo de Winterfell</p>
+              <p class="back-quote">"O inverno está chegando."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Margaery Tyrell" data-house="Casa Tyrell" data-title="Rainha dos Sete Reinos" data-quote="Melhor ser astuta do que poderosa." data-img="img/margery tyrell.jpg">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/margery tyrell.jpg" alt="Margaery Tyrell" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Margaery Tyrell</h3>
+                <p class="house">Casa Tyrell</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Margaery Tyrell</h3>
+              <p class="back-title">Rainha dos Sete Reinos</p>
+              <p class="back-quote">"Melhor ser astuta do que poderosa."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Oberyn Martell" data-house="Casa Martell" data-title="A Víbora Vermelha" data-quote="Os mortos não podem nos machucar. Apenas os vivos." data-img="img/oberyn martell.png">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/oberyn martell.png" alt="Oberyn Martell" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Oberyn Martell</h3>
+                <p class="house">Casa Martell</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Oberyn Martell</h3>
+              <p class="back-title">A Víbora Vermelha</p>
+              <p class="back-quote">"Os mortos não podem nos machucar. Apenas os vivos."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Olenna Tyrell" data-house="Casa Tyrell" data-title="Rainha dos Espinhos" data-quote="Diga a Cersei. Fui eu." data-img="img/olenna tyrell.jpg">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/olenna tyrell.jpg" alt="Olenna Tyrell" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Olenna Tyrell</h3>
+                <p class="house">Casa Tyrell</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Olenna Tyrell</h3>
+              <p class="back-title">Rainha dos Espinhos</p>
+              <p class="back-quote">"Diga a Cersei. Fui eu."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Rhaenyra Targaryen" data-house="Casa Targaryen" data-title="A Herdeira dos Dragões" data-quote="Minhas palavras valem tanto quanto as de qualquer homem." data-img="img/rhaenyra targaryen.webp">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/rhaenyra targaryen.webp" alt="Rhaenyra Targaryen" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Rhaenyra Targaryen</h3>
+                <p class="house">Casa Targaryen</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Rhaenyra Targaryen</h3>
+              <p class="back-title">A Herdeira dos Dragões</p>
+              <p class="back-quote">"Minhas palavras valem tanto quanto as de qualquer homem."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Sansa Stark" data-house="Casa Stark" data-title="Senhora de Winterfell" data-quote="Não sou um pássaro. Nunca mais vou cantar para vocês." data-img="img/sansa stark.jpg">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/sansa stark.jpg" alt="Sansa Stark" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Sansa Stark</h3>
+                <p class="house">Casa Stark</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Sansa Stark</h3>
+              <p class="back-title">Senhora de Winterfell</p>
+              <p class="back-quote">"Não sou um pássaro. Nunca mais vou cantar para vocês."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Shireen Baratheon" data-house="Casa Baratheon" data-title="Princesa de Dragonstone" data-quote="Posso ensinar você a ler." data-img="img/shireen baratheon.webp">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/shireen baratheon.webp" alt="Shireen Baratheon" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Shireen Baratheon</h3>
+                <p class="house">Casa Baratheon</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Shireen Baratheon</h3>
+              <p class="back-title">Princesa de Dragonstone</p>
+              <p class="back-quote">"Posso ensinar você a ler."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Tommen Baratheon" data-house="Casa Baratheon" data-title="Rei dos Sete Reinos" data-quote="Preciso ser forte. Para Margaery." data-img="img/tommen baratheon.webp">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/tommen baratheon.webp" alt="Tommen Baratheon" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Tommen Baratheon</h3>
+                <p class="house">Casa Baratheon</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Tommen Baratheon</h3>
+              <p class="back-title">Rei dos Sete Reinos</p>
+              <p class="back-quote">"Preciso ser forte. Para Margaery."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" data-name="Tyrion Lannister" data-house="Casa Lannister" data-title="O Imp" data-quote="Bebo e sei das coisas." data-img="img/tyrion lennister.webp">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img-wrap">
+                <img src="img/tyrion lennister.webp" alt="Tyrion Lannister" loading="lazy"/>
+              </div>
+              <div class="card-info">
+                <h3>Tyrion Lannister</h3>
+                <p class="house">Casa Lannister</p>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3 class="back-name">Tyrion Lannister</h3>
+              <p class="back-title">O Imp</p>
+              <p class="back-quote">"Bebo e sei das coisas."</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
